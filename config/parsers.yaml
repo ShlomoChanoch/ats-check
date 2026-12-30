@@ -1,0 +1,129 @@
+# =============================================================================
+# config/parsers.yaml — Perfis de parser / regras ATS (US-1.2 / US-3.6)
+# =============================================================================
+# Este arquivo define os perfis usados pelo motor de regras (US-3.6) para
+# calcular a nota de legibilidade por sistema (Workday, Greenhouse, Taleo,
+# Lever, iCIMS, Resume Matcher e open-resume).
+#
+# Cada perfil tem uma matriz de pesos para as SIX regras estruturais:
+#   rende_texto                  — volume de texto extraído
+#   uma_coluna_so                — heurística de coluna única
+#   sem_tabela_caixa_texto       — tabelas / caixas de texto / layout
+#   cabecalhos_reconheciveis     — cabeçalhos bilíngues de seção
+#   contato_no_corpo             — e-mail/telefone no corpo do texto
+#   datas_consistentes           — consistência de formatos de data
+#
+# Os pesos podem ser arbitrários (não precisam somar 100%): o loader normaliza
+# cada linha para soma 1.0. O motor de regras renormaliza novamente apenas as
+# regras com nota mensurável, descartando "n/d" sem contar como zero.
+#
+# A matriz abaixo é ILLUSTRATIVA e documentada como estimativa: cada ATS real
+# tem pesos, tolerâncias e filtros próprios que não são publicados. Os valores
+# expressam a hipótese de que certos sistemas são mais sensíveis a estrutura
+# (colunas, tabelas, cabeçalhos) ou a volume de texto; devem ser recalibrados
+# com dados reais quando disponíveis. Nenhum valor aqui garante resultado em
+# um portal específico.
+#
+# Matriz neutra padrão (todos os pesos = 1) — todas as regras têm o mesmo
+# impacto em todos os perfis:
+#
+#   Workday:
+#     weights:
+#       rende_texto: 1
+#       uma_coluna_so: 2
+#       sem_tabela_caixa_texto: 2
+#       cabecalhos_reconheciveis: 2
+#       contato_no_corpo: 1
+#       datas_consistentes: 1
+#
+# Regras desconhecidas ou ausentes geram erro de schema (fail-fast), em vez de
+# ser ignoradas silenciosamente. Nomes de parser são case-insensitive na
+# consulta (``config.get("workday")`` funciona), mas o nome original é preservado.
+# =============================================================================
+
+version: 1
+
+parsers:
+  Workday:
+    description: >-
+      Workday — perfil que dá peso alto a estrutura de coluna única, ausência
+      de tabelas e cabeçalhos reconhecíveis, com volume de texto moderado.
+    weights:
+      rende_texto: 10
+      uma_coluna_so: 20
+      sem_tabela_caixa_texto: 20
+      cabecalhos_reconheciveis: 25
+      contato_no_corpo: 15
+      datas_consistentes: 10
+
+  Greenhouse:
+    description: >-
+      Greenhouse — perfil equilibrado, com destaque para cabeçalhos de seção
+      e para a combinação de layout e contato no corpo.
+    weights:
+      rende_texto: 15
+      uma_coluna_so: 15
+      sem_tabela_caixa_texto: 15
+      cabecalhos_reconheciveis: 30
+      contato_no_corpo: 15
+      datas_consistentes: 10
+
+  Taleo:
+    description: >-
+      Taleo — perfil mais sensível a layout (colunas e tabelas) e a volume de
+      texto, com pesos menores para cabeçalhos.
+    weights:
+      rende_texto: 15
+      uma_coluna_so: 25
+      sem_tabela_caixa_texto: 25
+      cabecalhos_reconheciveis: 15
+      contato_no_corpo: 15
+      datas_consistentes: 15
+
+  Lever:
+    description: >-
+      Lever — perfil moderno e direto: mais peso para volume de texto e
+      cabeçalhos, menos para detalhes de layout.
+    weights:
+      rende_texto: 20
+      uma_coluna_so: 10
+      sem_tabela_caixa_texto: 10
+      cabecalhos_reconheciveis: 30
+      contato_no_corpo: 20
+      datas_consistentes: 10
+
+  iCIMS:
+    description: >-
+      iCIMS — perfil que valoriza volume de texto extraído e contato no corpo,
+      com peso menor para formatação avançada.
+    weights:
+      rende_texto: 25
+      uma_coluna_so: 15
+      sem_tabela_caixa_texto: 15
+      cabecalhos_reconheciveis: 20
+      contato_no_corpo: 15
+      datas_consistentes: 10
+
+  Resume Matcher:
+    description: >-
+      Resume Matcher — perfil de leitura estrutural equilibrado, com pesos
+      médios entre layout e volume de texto.
+    weights:
+      rende_texto: 20
+      uma_coluna_so: 15
+      sem_tabela_caixa_texto: 15
+      cabecalhos_reconheciveis: 25
+      contato_no_corpo: 15
+      datas_consistentes: 15
+
+  open-resume:
+    description: >-
+      open-resume — perfil de ferramenta open source, com atenção a layout
+      limpo e a consistência de datas.
+    weights:
+      rende_texto: 15
+      uma_coluna_so: 20
+      sem_tabela_caixa_texto: 20
+      cabecalhos_reconheciveis: 25
+      contato_no_corpo: 15
+      datas_consistentes: 10

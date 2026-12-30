@@ -1,0 +1,13 @@
+# Excluído do contexto de build (Docker).
+.git
+.gitignore
+.venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.github/
+data/
+tests/
+*.md

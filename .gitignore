@@ -1,0 +1,24 @@
+# Ambiente virtual e Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Caches de ferramentas
+.pytest_cache/
+.ruff_cache/
+.config/
+.coverage
+.scannerwork/
+.sonar/
+coverage.xml
+
+# Dados pessoais e currículos (fora dos fixtures de teste)
+*.docx
+*.pdf
+tests/fixtures/*.pdf
+tests/fixtures/*.docx
+data/
+
+# Segredos / variáveis de ambiente (por precaução)
+.env

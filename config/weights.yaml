@@ -1,0 +1,80 @@
+# =============================================================================
+# config/weights.yaml — Régua de avaliação (US-1.2)
+# =============================================================================
+# Este arquivo define:
+#   1. os pesos dos seis critérios da régua (Tecnologias, Cargo, Nível,
+#      Modalidade, Localização, Salário);
+#   2. os pesos individuais de tecnologia (0 a 5), usados por US-4.3 para
+#      calcular a aderência de stack;
+#   3. o peso padrão para tecnologias da vaga que não estejam listadas aqui.
+#
+# IMPORTANTE — normalização automática:
+#   Os pesos dos critérios podem ser qualquer valor não negativo. O loader
+#   (src/config_loader.py) divide cada valor pela soma total e devolve floats
+#   cuja soma é exatamente 1.0. Você NÃO precisa garantir que somem 100%.
+#   Exemplo: os valores abaixo (30+25+20+10+10+5 = 100) são o padrão, mas
+#   escrever [60, 50, 40, 20, 20, 10] também funciona: o loader divide por 200.
+#
+# Como editar:
+#   - Troque os números dos critérios conforme a vaga. Valores zero são
+#     permitidos (o critério deixa de contribuir), desde que a soma seja > 0.
+#   - Em `technologies`, use o nome da tecnologia como ela aparece na vaga e no
+#     currículo (a comparação é case-insensitive). Peso 0 remove a tecnologia
+#     dos dois lados da conta (numerador e denominador) em US-4.3.
+#   - Tecnologias não listadas recebem `default_tech_weight` (padrão: 1).
+#   - Deixe `technologies` vazio (ou omita) para usar o default em todas.
+#
+# Schema aceito (formato estruturado — recomendado):
+#   version: 1
+#   criteria:
+#     Tecnologias: 30
+#     Cargo: 25
+#     Nível: 20
+#     Modalidade: 10
+#     Localização: 10
+#     Salário: 5
+#   technologies:
+#     Python: 5
+#     Docker: 3
+#   default_tech_weight: 1
+#
+# O formato plano (critérios direto no topo, sem a chave "criteria") também é
+# aceito; nesse caso mantenha "technologies" e "default_tech_weight" separados.
+# Aliases de critério são aceitos: stack/techs (Tecnologias), titulo/title
+# (Cargo), senioridade (Nível), modelo (Modalidade), local/regiao/region
+# (Localização) e salary (Salário).
+# =============================================================================
+
+version: 1
+
+criteria:
+  # Stack tecnológica: peso maior para vagas técnicas.
+  Tecnologias: 30
+  # Cargo/título: similaridade de texto entre vaga e currículo.
+  Cargo: 25
+  # Nível/senioridade: compatibilidade de faixa (estágio a sênior).
+  Nível: 20
+  # Modalidade: remoto/híbrido/presencial.
+  Modalidade: 10
+  # Localização/região: alinhamento geográfico.
+  Localização: 10
+  # Salário: piso da vaga x pretensão do candidato (peso pequeno).
+  Salário: 5
+
+technologies:
+  # Exemplos comentados — descomente e ajuste para a vaga em que você vai
+  # aplicar. Peso 0 exclui a tecnologia; 1..5 aumenta o impacto no score.
+  #
+  # Python: 5
+  # Docker: 3
+  # Kubernetes: 4
+  # SQL: 4
+  # Terraform: 3
+
+  # Lista vazia de propósito: sem tecnologias fixas, todas as techs da vaga
+  # usam `default_tech_weight`. Isso evita premiar um stack específico em
+  # vagas que não foram calibradas ainda.
+
+# Peso para tecnologias da vaga não listadas em `technologies`.
+# Faixa: inteiro 0..5. Padrão: 1.
+default_tech_weight: 1
