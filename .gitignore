@@ -16,8 +16,8 @@ coverage.xml
 # Dados pessoais e currículos (fora dos fixtures de teste)
 *.docx
 *.pdf
-tests/fixtures/*.pdf
-tests/fixtures/*.docx
+!tests/fixtures/*.pdf
+!tests/fixtures/*.docx
 data/
 
 # Segredos / variáveis de ambiente (por precaução)

@@ -1,0 +1,101 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+2 0 obj
+<< /Type /Catalog /Pages 1 0 R >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 831 >>
+stream
+BT
+/F1 11 Tf
+15 TL
+1 0 0 1 50 792 Tm
+(Currículo — João Carlos da Silva) Tj
+T*
+(Desenvolvedor Backend Sênior | Python, Django, AWS) Tj
+T*
+T*
+(Resumo profissional) Tj
+T*
+(Desenvolvedor de software com 8 anos de experiência em aplicações) Tj
+T*
+(Python e Django, APIs REST, integrações com serviços de nuvem e) Tj
+T*
+(automação de pipelines de CI/CD. Foco em qualidade de código, testes) Tj
+T*
+(automatizados e observabilidade de sistemas em produção.) Tj
+T*
+T*
+(Experiência profissional) Tj
+T*
+(Senior Backend Engineer — Northwind Technologies \(2021–2026\)) Tj
+T*
+(Desenvolvimento de microsserviços em Python/Django, transformação de) Tj
+T*
+(processos manuais em automação e redução de incidentes em produção.) Tj
+T*
+T*
+(Formação acadêmica) Tj
+T*
+(Bacharelado em Sistemas de Informação — Universidade Federal \(2015–2019\)) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 1 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 544 >>
+stream
+BT
+/F1 11 Tf
+15 TL
+1 0 0 1 50 792 Tm
+(Habilidades técnicas) Tj
+T*
+(Python, Django, DRF, PostgreSQL, Redis, AWS \(S3, Lambda, EC2\), Docker,) Tj
+T*
+(Kubernetes, GitHub Actions, SQL avançado, pytest, Git e Linux.) Tj
+T*
+T*
+(Projetos) Tj
+T*
+(Pipeline de deploy contínuo para 40 serviços; migração de banco de) Tj
+T*
+(dados para PostgreSQL com zero de downtime; plataforma de ingestão) Tj
+T*
+(de eventos com Kafka e monitoramento em Grafana.) Tj
+T*
+T*
+(Idiomas) Tj
+T*
+(Português \(nativo\), Inglês \(avançado\), Espanhol \(intermediário\)) Tj
+T*
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 1 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000078 00000 n 
+0000000127 00000 n 
+0000000224 00000 n 
+0000001106 00000 n 
+0000001232 00000 n 
+0000001827 00000 n 
+trailer
+<< /Size 8 /Root 2 0 R >>
+startxref
+1953
+%%EOF
